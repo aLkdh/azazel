@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:azazel_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  elasticsearch:
+    uris: http://localhost:9200
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchRepositoriesAutoConfiguration
+
+jwt:
+  secret: test-secret-key-for-unit-tests-must-be-long-enough-256bits
+  access-expiration: 3600000
+  refresh-expiration: 604800000
+
+aws:
+  s3:
+    bucket: test-bucket
+    region: ap-northeast-2
+  credentials:
+    access-key: test
+    secret-key: test
+
+openai:
+  api-key: test
+  model: gpt-4o

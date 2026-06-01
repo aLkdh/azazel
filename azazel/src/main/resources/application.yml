@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: azazel
+
+  datasource:
+    url: jdbc:h2:mem:azazel;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+    elasticsearch:
+      repositories:
+        enabled: true
+
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URI:http://localhost:9200}
+    username: ${ELASTICSEARCH_USERNAME:}
+    password: ${ELASTICSEARCH_PASSWORD:}
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+jwt:
+  secret: ${JWT_SECRET:azazel-super-secret-key-must-be-at-least-256-bits-long-for-hs256}
+  access-expiration: 3600000
+  refresh-expiration: 604800000
+
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET:azazel-assets}
+    region: ${AWS_REGION:ap-northeast-2}
+  credentials:
+    access-key: ${AWS_ACCESS_KEY:dummy}
+    secret-key: ${AWS_SECRET_KEY:dummy}
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  model: gpt-4o
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.azazel: DEBUG
+    org.springframework.security: INFO
